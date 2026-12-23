@@ -6,9 +6,9 @@
 [![Themes](https://img.shields.io/badge/Themes-200-22d3ee.svg)](#-theme-categories)
 [![Stack](https://img.shields.io/badge/Stack-HTML%20%7C%20CSS%20%7C%20JS-10b981.svg)](#-tech-stack)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-f472b6.svg)](CONTRIBUTING.md)
-[![Deploy Pages](https://github.com/<your-username>/ThemeForge/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/<your-username>/ThemeForge/actions/workflows/deploy-pages.yml)
 
-**Live Demo:** `https://<your-username>.github.io/ThemeForge/`
+
+**Live Demo:** `[https://<your-username>.github.io/ThemeForge/](https://vedantkale106.github.io/ThemeForge/)`
 
 ---
 
