@@ -8,8 +8,7 @@
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-f472b6.svg)](CONTRIBUTING.md)
 
 
-**Live Demo:** `https://vedantkale106.github.io/ThemeForge/`
-
+**Live Demo:** [Click Here](https://vedantkale106.github.io/ThemeForge/)
 ---
 
 ## About
