@@ -12,6 +12,7 @@
   // State
   let favorites = new Set(loadFavorites());
   let compareList = [];
+  const themeIndexMap = new Map(themes.map((t, i) => [t.id, i]));
   let state = {
     category: 'all',
     search: '',
@@ -275,7 +276,7 @@
   }
 
   function getFilteredThemes() {
-    const q = state.search.trim().toLowerCase();
+    const q = state.search.trim();
     let list = themes.filter((t) => {
       if (state.favOnly && !favorites.has(t.id)) return false;
       if (state.category !== 'all' && t.category !== state.category) return false;
@@ -283,12 +284,13 @@
       if (state.layout !== 'all' && t.layout !== state.layout) return false;
       if (state.btn !== 'all' && t.btn !== state.btn) return false;
       if (state.card !== 'all' && t.card !== state.card) return false;
-      if (q) {
-        const hay = `${t.name} ${t.category} ${t.tagline} ${t.polarity} ${t.fonts.display} ${t.fonts.body} ${t.fonts.mono} ${t.layout} ${t.btn} ${t.card} ${t.texture} ${t.tags.join(' ')}`.toLowerCase();
-        return hay.includes(q);
-      }
       return true;
     });
+
+    if (q) {
+      const scored = TF.search.searchThemes(q, list);
+      list = scored.map((r) => r.theme);
+    }
 
     if (state.sort === 'name-asc') list.sort((a, b) => a.name.localeCompare(b.name));
     else if (state.sort === 'name-desc') list.sort((a, b) => b.name.localeCompare(a.name));
@@ -387,12 +389,8 @@
   }
 
   function shuffleArray() {
-    const arr = themes.map((_, i) => i);
-    for (let i = arr.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [arr[i], arr[j]] = [arr[j], arr[i]];
-    }
-    state.randomOrder = arr;
+    const orderedIds = TF.random.buildFreshShuffleOrder('themeforge_shuffle_cycle_v1', PAGE_SIZE);
+    state.randomOrder = orderedIds.map((id) => themeIndexMap.get(id)).filter((i) => i !== undefined);
     state.sort = 'random';
     $('#sortSelect').value = 'random';
   }
@@ -468,8 +466,8 @@
     const t = TF.themeMap[themeId];
     if (!t) return;
     activePromptTheme = t;
-    $('#promptTitle').textContent = `AI Prompt — ${t.name}`;
-    $('#promptSubtitle').textContent = `${t.category} · ${t.polarity} · ${t.fonts.display} + ${t.fonts.body} · ${t.layout}`;
+    $('#promptTitle').textContent = `DESIGN.md — ${t.name}`;
+    $('#promptSubtitle').textContent = `${t.category} · ${t.polarity} · ${t.fonts.display} + ${t.fonts.body} · works with any tech stack`;
     refreshPromptText();
     openModal('promptModal');
   }
@@ -488,7 +486,7 @@
         btnEl.innerHTML = orig;
       }, 1600);
     }
-    showToast(ok ? `Copied AI prompt for "${t.name}"` : 'Could not copy automatically — open prompt inspector.');
+    showToast(ok ? `Copied DESIGN.md prompt for "${t.name}"` : 'Could not copy automatically — open prompt inspector.');
   }
 
   // Event delegation on gallery grid
@@ -613,12 +611,13 @@
   });
 
   loadMoreBtn.addEventListener('click', () => { state.limit += PAGE_SIZE; renderGrid(); });
-  showAllBtn.addEventListener('click', () => { state.limit = 999; renderGrid(); });
+  showAllBtn.addEventListener('click', () => { state.limit = themes.length; renderGrid(); });
 
-  // Surprise / Random / Shuffle
+  // Surprise / Random / Shuffle (non-repeating Fisher-Yates deck)
   function openRandomDemo() {
-    const t = themes[Math.floor(Math.random() * themes.length)];
-    window.location.href = `demo.html?theme=${encodeURIComponent(t.id)}`;
+    const nextId = TF.random.drawNextRandomThemeId('themeforge_random_deck_v1');
+    if (!nextId) return;
+    window.location.href = `demo.html?theme=${encodeURIComponent(nextId)}`;
   }
   $('#surpriseBtn').addEventListener('click', openRandomDemo);
   $('#heroRandomBtn').addEventListener('click', openRandomDemo);
@@ -626,7 +625,7 @@
     shuffleArray();
     renderGrid();
     document.getElementById('gallery').scrollIntoView({ behavior: 'smooth' });
-    showToast('Shuffled all 200 themes!');
+    showToast(`Shuffled all ${themes.length} themes (no repeats)!`);
   });
 
   // Studio Light/Dark canvas toggle
@@ -680,8 +679,21 @@
   });
   $('#copyModalPromptBtn').addEventListener('click', async () => {
     const ok = await TF.promptBuilder.copyText($('#promptPre').textContent);
-    showToast(ok ? 'Copied full AI redesign prompt!' : 'Copy failed.');
+    showToast(ok ? 'Copied full DESIGN.md prompt!' : 'Copy failed.');
   });
+  const dlMdBtn = $('#downloadMdBtn');
+  if (dlMdBtn) {
+    dlMdBtn.addEventListener('click', () => {
+      if (!activePromptTheme) return;
+      const blob = new Blob([$('#promptPre').textContent], { type: 'text/markdown;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${activePromptTheme.id}-DESIGN.md`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast(`Downloaded ${activePromptTheme.id}-DESIGN.md`);
+    });
+  }
   $('#copyCssBtn').addEventListener('click', async () => {
     if (!activePromptTheme) return;
     const ok = await TF.promptBuilder.copyText(TF.promptBuilder.buildCssTokens(activePromptTheme));

@@ -1,9 +1,9 @@
 # ThemeForge
 
-200 unique UI themes with live interactive website demos and copy-ready AI redesign prompts. Built with plain HTML, CSS, and vanilla JavaScript.
+500 unique UI themes with live interactive website demos and copy-ready, framework-agnostic `DESIGN.md` AI prompts. Built with plain HTML, CSS, and vanilla JavaScript.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-7c5cff.svg)](LICENSE)
-[![Themes](https://img.shields.io/badge/Themes-200-22d3ee.svg)](#-theme-categories)
+[![Themes](https://img.shields.io/badge/Themes-500-22d3ee.svg)](#-theme-categories)
 [![Stack](https://img.shields.io/badge/Stack-HTML%20%7C%20CSS%20%7C%20JS-10b981.svg)](#-tech-stack)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-f472b6.svg)](CONTRIBUTING.md)
 
@@ -21,7 +21,8 @@ Browse the gallery, preview any theme as a full responsive website across deskto
 
 ## Features
 
-- **200 Unique Themes** across **16 categories** (81 dark / 119 light)
+- **500 Unique Themes** across **16 categories** (209 dark / 291 light)
+- **Non-Repeating Randomization** — crypto-seeded Fisher–Yates shuffle deck (`localStorage`-backed) ensures Surprise Me and Shuffle Gallery never show the same theme twice until the full catalog cycles through
 - **Live Miniature Preview Gallery** — every card renders a real HTML/CSS micro-website styled with that theme's exact DNA
 - **Powerful Search & Multi-Facet Filtering** — filter by category, polarity (dark/light), layout architecture, button style, card style, or keywords (`/` shortcut to focus search)
 - **Full Dedicated Interactive Demo Page** (`demo.html?theme=<id>`) featuring:
@@ -32,12 +33,14 @@ Browse the gallery, preview any theme as a full responsive website across deskto
   - Validated form, accordion FAQ, modal dialog, and pricing tiers
   - Click-to-copy color swatches and live typography specimen
   - Floating **ThemeForge Dock** with Prev/Next navigation (`←` / `→`), Favorites, Viewport Switcher, and Prompt Drawer
-- **Copy-Ready AI Redesign Prompts**
+- **Copy-Ready `DESIGN.md` AI Prompts**
+  - Structured as a standalone `DESIGN.md` specification (with one-click **Download DESIGN.md**)
+  - **Framework-agnostic** — detects and adapts to Angular, React/Next.js, Vue/Nuxt, Svelte, Astro, server templates, or plain HTML/CSS without adding new libraries
   - Exact hex tokens & WCAG-checked button contrast
   - Google Fonts imports, type scale, spacing, radii, and border weights
   - Component recipes & motion curves
   - Optional `:root` CSS block, Tailwind v4 `@theme` mapping, compact mode, and downloadable theme JSON
-  - Explicit **functional preservation guardrails** so AI agents don't alter routes, state, API calls, or logic
+  - **Strict scope-lock guardrails** (DO / DO NOT matrix + mandatory verification checklist) so AI agents never alter routes, state, API calls, forms, copy, dependencies, or logic
 - **Side-by-Side Comparison** — compare any two themes live in split dual iframes
 - **Favorites** persisted in `localStorage` and **Dark/Light Studio Canvas** toggle
 - **Works Offline & Over `file://`** — uses classic `<script>` tags with clipboard fallback and zero build tools
@@ -62,14 +65,14 @@ Browse the gallery, preview any theme as a full responsive website across deskto
 
 | Category | Count | Category | Count |
 | --- | :---: | --- | :---: |
-| Minimalist & Swiss | 14 | Terminal & Dev | 12 |
-| Dark & Obsidian | 14 | Soft & Neumorphic | 12 |
-| Cyberpunk & Sci-Fi | 14 | Playful & Pop | 12 |
-| Glass & Aurora | 13 | Corporate & SaaS | 12 |
-| Neo-Brutalist | 13 | Cosmic & Ethereal | 12 |
-| Luxury & Editorial | 13 | Warm & Culinary | 12 |
-| Retro & Vintage | 13 | Artistic & Print | 12 |
-| Botanical & Organic | 12 | World & Atmospheric | 10 |
+| Minimalist & Swiss | 32 | Terminal & Dev | 31 |
+| Dark & Obsidian | 32 | Soft & Neumorphic | 31 |
+| Glass & Aurora | 32 | Playful & Pop | 31 |
+| Cyberpunk & Sci-Fi | 32 | Corporate & SaaS | 31 |
+| Neo-Brutalist | 31 | Cosmic & Ethereal | 31 |
+| Luxury & Editorial | 31 | Warm & Culinary | 31 |
+| Retro & Vintage | 31 | Artistic & Print | 31 |
+| Botanical & Organic | 31 | World & Atmospheric | 31 |
 
 ---
 
@@ -85,12 +88,16 @@ ThemeForge/
 │   └── demo-styles.css           # 12 layouts, 10 buttons, 10 cards, 12 textures, motion
 ├── js/
 │   ├── fonts.js                  # Google Fonts registry & dynamic lazy loader
-│   ├── themes-core.js            # Registry, normalizer & WCAG contrast selector
+│   ├── themes-core.js            # Registry, normalizer, contrast & non-repeating shuffle
 │   ├── themes-a.js               # Pack A: Minimalist, Dark, Glass, Cyberpunk (55)
 │   ├── themes-b.js               # Pack B: Brutalist, Luxury, Retro, Botanical (51)
 │   ├── themes-c.js               # Pack C: Terminal, Soft, Playful, SaaS (48)
 │   ├── themes-d.js               # Pack D: Cosmic, Culinary, Artistic, World (46)
-│   ├── prompt-builder.js         # AI prompt generator, CSS/Tailwind/JSON exporter
+│   ├── themes-e.js               # Pack E: Minimalist, Dark, Glass, Cyberpunk (+73)
+│   ├── themes-f.js               # Pack F: Brutalist, Luxury, Retro, Botanical (+73)
+│   ├── themes-g.js               # Pack G: Terminal, Soft, Playful, SaaS (+76)
+│   ├── themes-h.js               # Pack H: Cosmic, Culinary, Artistic, World (+78)
+│   ├── prompt-builder.js         # DESIGN.md generator, CSS/Tailwind/JSON exporter
 │   ├── gallery.js                # Homepage state, filtering, modals, compare tray
 │   └── demo.js                   # Demo page renderer, domain copy, SVG art, dock
 ├── scripts/

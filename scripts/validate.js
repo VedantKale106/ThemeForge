@@ -49,11 +49,29 @@ const dataFiles = [
   'js/themes-b.js',
   'js/themes-c.js',
   'js/themes-d.js',
+  'js/themes-e.js',
+  'js/themes-f.js',
+  'js/themes-g.js',
+  'js/themes-h.js',
   'js/prompt-builder.js'
 ];
 
+let rawRegisteredCount = 0;
 for (const f of dataFiles) {
   vm.runInContext(read(f), ctx, { filename: f });
+  if (f === 'js/themes-core.js') {
+    const origRegister = ctx.window.THEMEFORGE.registerThemes;
+    const rawSeen = new Set();
+    ctx.window.THEMEFORGE.registerThemes = function (rows) {
+      rawRegisteredCount += rows.length;
+      for (const row of rows) {
+        const id = String(row[0]).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+        if (rawSeen.has(id)) errors.push(`Duplicate raw theme id before dedupe: ${id} (${row[0]})`);
+        rawSeen.add(id);
+      }
+      return origRegister.call(this, rows);
+    };
+  }
 }
 
 for (const f of ['js/gallery.js', 'js/demo.js']) {
@@ -110,8 +128,19 @@ for (const t of TF.themes) {
   }
 
   const prompt = TF.promptBuilder.buildPrompt(t);
-  if (!prompt || prompt.length < 800 || !prompt.includes(t.name)) {
-    errors.push(`[${t.id}] Generated AI prompt is unexpectedly short or malformed`);
+  if (
+    !prompt ||
+    prompt.length < 1500 ||
+    !prompt.includes(`# DESIGN.md — ${t.name}`) ||
+    !prompt.includes('Angular') ||
+    !prompt.includes('React') ||
+    !prompt.includes('Strictly Forbidden')
+  ) {
+    errors.push(`[${t.id}] Generated DESIGN.md prompt is unexpectedly short or missing strict/stack-agnostic sections`);
+  }
+  const compact = TF.promptBuilder.buildPrompt(t, { compact: true });
+  if (!compact.includes(`# DESIGN.md — ${t.name}`) || !compact.includes('Hard Scope Lock')) {
+    errors.push(`[${t.id}] Compact DESIGN.md prompt is malformed`);
   }
   const css = TF.promptBuilder.buildCssTokens(t);
   if (!css.includes('--color-primary')) errors.push(`[${t.id}] CSS token export missing --color-primary`);
