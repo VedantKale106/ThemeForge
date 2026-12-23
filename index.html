@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en" data-studio="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ThemeForge — 200+ Unique UI Themes & AI Redesign Prompts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/gallery.css" />
+</head>
+<body>
+  <div class="studio-backdrop" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5" />
+            <rect x="14" y="3" width="7" height="7" rx="1.5" />
+            <rect x="3" y="14" width="7" height="7" rx="1.5" />
+            <circle cx="17.5" cy="17.5" r="3.5" />
+          </svg>
+        </span>
+        <span>ThemeForge</span>
+        <span class="brand-tag" id="brandCountBadge">200</span>
+      </a>
+
+      <div class="header-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <input id="searchInput" type="search" placeholder="Search themes, moods, fonts, styles (e.g. brutal, neon, serif, win95)..." autocomplete="off" aria-label="Search themes" />
+        <span class="kbd-hint">/</span>
+      </div>
+
+      <div class="header-actions">
+        <button id="favFilterBtn" class="pill-btn" type="button" title="Show favorite themes">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+          </svg>
+          <span class="label-hide-sm">Favorites</span>
+          <span class="badge-count" id="favCount">0</span>
+        </button>
+
+        <button id="surpriseBtn" class="pill-btn btn-primary-studio" type="button" title="Open a random theme demo">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22" />
+            <path d="m18 2 4 4-4 4" />
+            <path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2" />
+            <path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8" />
+            <path d="m18 14 4 4-4 4" />
+          </svg>
+          <span class="label-hide-sm">Surprise Me</span>
+        </button>
+
+        <button id="studioToggleBtn" class="icon-btn" type="button" title="Toggle Dark / Light gallery canvas" aria-label="Toggle gallery theme">
+          <svg id="studioIconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg id="studioIconMoon" style="display:none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div>
+      <div class="hero-eyebrow">
+        <span class="pulse-dot"></span>
+        <span>Pure HTML · CSS · Vanilla JS — Zero Frameworks</span>
+      </div>
+      <h1>
+        200 Distinct UI Themes.<br />
+        <span class="gradient-text">Copy-Ready AI Prompts.</span>
+      </h1>
+      <p class="hero-sub">
+        Explore distinct visual identities spanning minimalist Swiss grids, liquid glassmorphism, cyberpunk HUDs, neo-brutalist zines, retro operating systems, and editorial layouts. Preview every full interactive website across desktop, tablet, and mobile, then copy a detailed AI redesign prompt without breaking your app's functionality.
+      </p>
+      <div class="hero-cta-row">
+        <a href="#gallery" class="hero-btn primary">
+          <span>Explore All Themes</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+        <button id="heroRandomBtn" class="hero-btn" type="button">
+          <span>Launch Random Demo</span>
+        </button>
+        <button id="heroShuffleBtn" class="hero-btn" type="button">
+          <span>Shuffle Gallery</span>
+        </button>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><strong id="statThemes">200</strong><span>Unique Themes</span></div>
+        <div class="hero-stat"><strong id="statCategories">16</strong><span>Curated Categories</span></div>
+        <div class="hero-stat"><strong>12</strong><span>Layout Architectures</span></div>
+        <div class="hero-stat"><strong>10+</strong><span>Button &amp; Card Styles</span></div>
+      </div>
+    </div>
+
+    <div class="hero-deck" id="heroDeck" aria-label="Featured theme previews"></div>
+  </section>
+
+  <!-- Categories & Filters -->
+  <section class="toolbar-wrap" id="gallery">
+    <div class="category-rail" id="categoryRail" role="tablist" aria-label="Theme categories"></div>
+
+    <div class="filter-bar">
+      <div class="filter-group">
+        <div class="polarity-toggle" role="group" aria-label="Color mode filter">
+          <button type="button" data-polarity="all" class="active">All</button>
+          <button type="button" data-polarity="dark">Dark</button>
+          <button type="button" data-polarity="light">Light</button>
+        </div>
+
+        <select id="layoutFilter" class="filter-select" aria-label="Filter by layout architecture">
+          <option value="all">Layout: All (12)</option>
+          <option value="centered-saas">Centered SaaS</option>
+          <option value="split-editorial">Split Editorial</option>
+          <option value="bento-command">Bento Grid</option>
+          <option value="sidebar-studio">Sidebar Studio</option>
+          <option value="swiss-poster">Swiss Poster</option>
+          <option value="broadsheet">Broadsheet Press</option>
+          <option value="terminal-split">Terminal CLI</option>
+          <option value="retro-os">Retro OS</option>
+          <option value="hud-deck">HUD Cockpit</option>
+          <option value="gallery-plinth">Gallery Plinth</option>
+          <option value="zine-collage">Zine Collage</option>
+          <option value="spotlight-band">Spotlight Band</option>
+        </select>
+
+        <select id="btnFilter" class="filter-select" aria-label="Filter by button style">
+          <option value="all">Buttons: All (10)</option>
+          <option value="crisp">Crisp</option>
+          <option value="pill">Pill Gradient</option>
+          <option value="brutal">Neo-Brutal</option>
+          <option value="neon">Neon Wire</option>
+          <option value="chamfer">Chamfer Cyber</option>
+          <option value="glass">Frosted Glass</option>
+          <option value="bevel">3D Bevel</option>
+          <option value="editorial">Editorial Rule</option>
+          <option value="soft">Neumorphic</option>
+          <option value="stamped">Dashed Stamp</option>
+        </select>
+
+        <select id="cardFilter" class="filter-select" aria-label="Filter by card style">
+          <option value="all">Cards: All (10)</option>
+          <option value="clean">Clean Border</option>
+          <option value="glass">Glass Blur</option>
+          <option value="brutal">Hard Shadow</option>
+          <option value="hud">HUD Chamfer</option>
+          <option value="glow">Neon Glow</option>
+          <option value="soft">Neumorphic</option>
+          <option value="clay">Clay 3D</option>
+          <option value="window">OS Window</option>
+          <option value="editorial">Editorial Rule</option>
+          <option value="double">Double Frame</option>
+        </select>
+
+        <select id="sortSelect" class="filter-select" aria-label="Sort themes">
+          <option value="curated">Sort: Curated</option>
+          <option value="name-asc">Name: A → Z</option>
+          <option value="name-desc">Name: Z → A</option>
+          <option value="dark-first">Dark First</option>
+          <option value="light-first">Light First</option>
+          <option value="random">Shuffle Order</option>
+        </select>
+      </div>
+
+      <div class="results-meta">
+        <span>Showing <strong id="visibleCount">0</strong> of <strong id="totalFilteredCount">0</strong></span>
+        <button id="clearFiltersBtn" class="clear-filters-btn" type="button" hidden>Reset</button>
+        <div class="view-toggle" role="group" aria-label="Grid density">
+          <button type="button" id="viewComfyBtn" class="active" title="Standard grid">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          </button>
+          <button type="button" id="viewCompactBtn" title="Compact grid">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="5" height="5"/><rect x="10" y="3" width="5" height="5"/><rect x="17" y="3" width="4" height="5"/><rect x="3" y="10" width="5" height="5"/><rect x="10" y="10" width="5" height="5"/><rect x="17" y="10" width="4" height="5"/><rect x="3" y="17" width="5" height="4"/><rect x="10" y="17" width="5" height="4"/><rect x="17" y="17" width="4" height="4"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Theme Gallery Grid -->
+  <main class="gallery-section">
+    <div class="themes-grid" id="themesGrid"></div>
+    <div class="load-more-wrap" id="loadMoreWrap" hidden>
+      <button id="loadMoreBtn" class="load-more-btn" type="button">Load More Themes</button>
+      <button id="showAllBtn" class="clear-filters-btn" type="button">Show all matching themes</button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div><strong>ThemeForge</strong> — Built strictly with pure HTML, CSS &amp; vanilla JavaScript.</div>
+      <div>Every theme ships with a live interactive demo website &amp; copy-ready AI redesign prompt.</div>
+    </div>
+  </footer>
+
+  <!-- Floating Compare Tray -->
+  <div class="compare-tray" id="compareTray" aria-live="polite">
+    <div class="compare-chips" id="compareChips"></div>
+    <button id="openCompareBtn" class="pill-btn btn-primary-studio" type="button" disabled>Compare (0/2)</button>
+    <button id="clearCompareBtn" class="icon-btn" type="button" title="Clear compare selection" aria-label="Clear comparison">✕</button>
+  </div>
+
+  <!-- Quick Preview Modal (with responsive iframe!) -->
+  <div class="modal-backdrop" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+    <div class="modal-shell">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h2 id="previewTitle">Theme Preview</h2>
+          <p id="previewSubtitle"></p>
+        </div>
+        <div class="modal-controls">
+          <div class="vp-switch" role="group" aria-label="Preview viewport">
+            <button type="button" data-vp="desktop" class="active">Desktop</button>
+            <button type="button" data-vp="tablet">Tablet</button>
+            <button type="button" data-vp="mobile">Mobile</button>
+          </div>
+          <button id="previewCopyBtn" class="pill-btn btn-primary-studio" type="button">Copy Prompt</button>
+          <a id="previewOpenFull" class="pill-btn" href="demo.html" target="_blank" rel="noopener">Full Page ↗</a>
+          <button class="icon-btn" type="button" data-close-modal="previewModal" aria-label="Close preview">✕</button>
+        </div>
+      </div>
+      <div class="preview-stage">
+        <div class="preview-frame-wrap" id="previewFrameWrap">
+          <iframe id="previewIframe" title="Live Theme Demo Preview"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Prompt Inspector Modal -->
+  <div class="modal-backdrop" id="promptModal" role="dialog" aria-modal="true" aria-labelledby="promptTitle">
+    <div class="modal-shell narrow">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h2 id="promptTitle">AI Redesign Prompt</h2>
+          <p id="promptSubtitle">Copy and paste into any AI coding agent to restyle your existing project safely.</p>
+        </div>
+        <button class="icon-btn" type="button" data-close-modal="promptModal" aria-label="Close prompt modal">✕</button>
+      </div>
+      <div class="prompt-body">
+        <div class="prompt-options">
+          <label class="toggle-chip"><input type="checkbox" id="optTokens" checked /> Include CSS `:root` tokens</label>
+          <label class="toggle-chip"><input type="checkbox" id="optTailwind" /> Include Tailwind v4 `@theme`</label>
+          <label class="toggle-chip"><input type="checkbox" id="optGuardrails" checked /> Preserve functionality rules</label>
+          <label class="toggle-chip"><input type="checkbox" id="optCompact" /> Compact mode</label>
+        </div>
+        <pre class="prompt-pre" id="promptPre"></pre>
+        <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end;">
+          <button id="downloadJsonBtn" class="pill-btn" type="button">Download JSON</button>
+          <button id="copyCssBtn" class="pill-btn" type="button">Copy CSS Variables</button>
+          <button id="copyModalPromptBtn" class="pill-btn btn-primary-studio" type="button">Copy Full AI Prompt</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Side-by-Side Compare Modal -->
+  <div class="modal-backdrop" id="compareModal" role="dialog" aria-modal="true" aria-labelledby="compareTitle">
+    <div class="modal-shell">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <h2 id="compareTitle">Side-by-Side Theme Comparison</h2>
+          <p>Live interactive previews rendered simultaneously.</p>
+        </div>
+        <button class="icon-btn" type="button" data-close-modal="compareModal" aria-label="Close comparison">✕</button>
+      </div>
+      <div class="compare-grid" id="compareGrid"></div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Core Scripts (classic scripts for seamless http + file:// support) -->
+  <script src="js/fonts.js"></script>
+  <script src="js/themes-core.js"></script>
+  <script src="js/themes-a.js"></script>
+  <script src="js/themes-b.js"></script>
+  <script src="js/themes-c.js"></script>
+  <script src="js/themes-d.js"></script>
+  <script src="js/prompt-builder.js"></script>
+  <script src="js/gallery.js"></script>
+</body>
+</html>

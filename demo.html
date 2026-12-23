@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ThemeForge Live Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/demo-base.css" />
+  <link rel="stylesheet" href="css/demo-styles.css" />
+</head>
+<body>
+  <div class="tf-preview-viewport">
+    <div class="tf-site-shell" id="siteShell">
+      <!-- Kinetic Marquee Strip (shown for zine/retro/hud layouts) -->
+      <div class="d-marquee" aria-hidden="true">
+        <div class="d-marquee-track" id="marqueeTrack"></div>
+      </div>
+
+      <div class="tf-app-frame">
+        <!-- Optional Persistent Sidebar (shown for sidebar-studio layout) -->
+        <aside class="tf-sidebar" aria-label="Workspace navigation">
+          <a class="d-brand" href="#top" style="margin-bottom:14px;">
+            <span class="d-brand-mark" id="sideBrandMark">TF</span>
+            <span id="sideBrandName">Studio</span>
+          </a>
+          <a class="tf-sidebar-link active" href="#top">◆ Overview</a>
+          <a class="tf-sidebar-link" href="#features">▤ Components</a>
+          <a class="tf-sidebar-link" href="#controls">◉ UI Controls</a>
+          <a class="tf-sidebar-link" href="#data">⟁ Data Table</a>
+          <a class="tf-sidebar-link" href="#pricing">◈ Plans</a>
+          <a class="tf-sidebar-link" href="#tokens">✦ Design Tokens</a>
+          <div style="margin-top:auto;padding-top:16px;border-top:var(--t-border-w) solid var(--t-border-color);font-size:12px;color:var(--t-muted);">
+            <div style="font-family:var(--t-font-mono);font-size:10px;text-transform:uppercase;margin-bottom:6px;">Active Theme</div>
+            <strong id="sideThemeName" style="color:var(--t-ink);display:block;">Theme</strong>
+            <span id="sideThemeMeta">Layout</span>
+          </div>
+        </aside>
+
+        <div>
+          <!-- Navigation -->
+          <div class="d-nav-wrap">
+            <nav class="d-nav" aria-label="Primary navigation">
+              <a class="d-brand" href="#top">
+                <span class="d-brand-mark" id="brandMark">TF</span>
+                <span id="brandName">Theme</span>
+              </a>
+              <ul class="d-nav-links">
+                <li><a href="#features" class="active">Overview</a></li>
+                <li><a href="#controls">Components</a></li>
+                <li><a href="#data">Metrics</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#tokens">Tokens</a></li>
+              </ul>
+              <div class="d-nav-actions">
+                <button type="button" class="d-btn d-btn-sm d-btn-ghost" id="navOpenModalBtn">Preview Dialog</button>
+                <a href="#forms" class="d-btn d-btn-sm d-btn-primary" id="navCtaBtn">Get Started</a>
+              </div>
+            </nav>
+          </div>
+
+          <!-- Hero -->
+          <header class="d-hero" id="top">
+            <div class="tf-container">
+              <div class="d-hero-grid">
+                <div class="d-hero-copy">
+                  <div class="d-hero-badge"><span class="dot"></span><span id="heroBadge">DESIGN SYSTEM</span></div>
+                  <h1 id="heroTitle">Build something <span class="hl">unforgettable</span>.</h1>
+                  <p class="d-hero-lead" id="heroLead"></p>
+                  <div class="d-btn-row">
+                    <a href="#forms" class="d-btn d-btn-lg d-btn-primary" id="heroPrimaryCta">Launch Workspace</a>
+                    <button type="button" class="d-btn d-btn-lg d-btn-outline" id="heroCopyBtn">Copy AI Prompt</button>
+                  </div>
+                  <div class="d-hero-meta" id="heroMetrics"></div>
+                </div>
+
+                <div class="d-hero-visual">
+                  <div class="d-visual-top">
+                    <span class="d-window-dots"><i></i><i></i><i></i></span>
+                    <span id="visualCaption">LIVE SPECIMEN</span>
+                    <span id="visualMode">DARK</span>
+                  </div>
+                  <div class="d-svg-stage" id="heroSvgStage"></div>
+                  <div class="d-visual-bottom" id="visualStats"></div>
+                </div>
+              </div>
+            </div>
+          </header>
+
+          <!-- Features & Cards -->
+          <section class="d-section d-section-alt" id="features">
+            <div class="tf-container">
+              <div class="d-section-head">
+                <div>
+                  <div class="d-eyebrow">01 · Modular Architecture</div>
+                  <h2 class="d-section-title" id="featuresTitle">Crafted for Clarity &amp; Velocity</h2>
+                  <p class="d-section-desc" id="featuresDesc"></p>
+                </div>
+                <span class="d-section-index" id="cardStyleTag">CARD: CLEAN</span>
+              </div>
+              <div class="d-grid-3" id="featuresGrid"></div>
+            </div>
+          </section>
+
+          <!-- Buttons, Badges, Alerts & Interactive Controls -->
+          <section class="d-section" id="controls">
+            <div class="tf-container">
+              <div class="d-section-head">
+                <div>
+                  <div class="d-eyebrow">02 · Interactive UI Kit</div>
+                  <h2 class="d-section-title">Buttons, Tabs, States &amp; Controls</h2>
+                  <p class="d-section-desc">Every interactive element responds instantly using this theme's exact surface, border, radius, and motion physics.</p>
+                </div>
+                <span class="d-section-index" id="btnStyleTag">BTN: CRISP</span>
+              </div>
+
+              <div class="d-grid-2">
+                <div class="d-card">
+                  <h3 style="margin-bottom:14px;">Button Hierarchy &amp; Feedback</h3>
+                  <div class="d-btn-row" style="margin-bottom:16px;">
+                    <button type="button" class="d-btn d-btn-primary" data-ping="Primary action triggered">Primary CTA</button>
+                    <button type="button" class="d-btn d-btn-secondary" data-ping="Secondary action triggered">Secondary</button>
+                    <button type="button" class="d-btn d-btn-accent" data-ping="Accent action triggered">Accent</button>
+                    <button type="button" class="d-btn d-btn-outline" data-ping="Outline action triggered">Outline</button>
+                    <button type="button" class="d-btn d-btn-ghost" data-ping="Ghost action triggered">Ghost</button>
+                    <button type="button" class="d-btn d-btn-danger" data-ping="Danger confirmation demo">Destructive</button>
+                  </div>
+                  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;">
+                    <span class="d-badge primary">Active Token</span>
+                    <span class="d-badge success">● Operational</span>
+                    <span class="d-badge warning">▲ Review</span>
+                    <span class="d-badge danger">■ Critical</span>
+                    <span class="d-badge" id="motionBadge">Motion</span>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:10px;">
+                    <div class="d-alert info"><strong>Info:</strong> Click any color swatch below to copy its exact hex value.</div>
+                    <div class="d-alert success"><strong>Ready:</strong> Copy Prompt includes exact tokens and preservation rules.</div>
+                  </div>
+                </div>
+
+                <div class="d-card">
+                  <h3 style="margin-bottom:14px;">Tabs, Switches &amp; Live Meter</h3>
+                  <div class="d-tabs" role="tablist">
+                    <button type="button" class="d-tab active" data-tab="overview">Overview</button>
+                    <button type="button" class="d-tab" data-tab="tokens">System</button>
+                    <button type="button" class="d-tab" data-tab="motion">Motion</button>
+                  </div>
+                  <p id="tabContent" style="margin-bottom:16px;min-height:46px;"></p>
+
+                  <div class="d-switch-row">
+                    <span>Enable live motion choreography</span>
+                    <button type="button" class="d-switch" role="switch" aria-checked="true" data-toggle="motion"></button>
+                  </div>
+                  <div class="d-switch-row">
+                    <span>Highlight accent glow cues</span>
+                    <button type="button" class="d-switch" role="switch" aria-checked="false" data-toggle="accent"></button>
+                  </div>
+                  <div style="margin-top:16px;">
+                    <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px;">
+                      <span style="color:var(--t-muted);">Visual Intensity</span>
+                      <strong id="rangeLabel" style="font-family:var(--t-font-mono);">74%</strong>
+                    </div>
+                    <div class="d-progress-track" style="margin-bottom:8px;">
+                      <div class="d-progress-fill" id="progressFill" style="width:74%;"></div>
+                    </div>
+                    <input type="range" class="d-range" id="demoRange" min="10" max="100" value="74" aria-label="Adjust intensity meter" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Interactive Sortable & Filterable Data Table -->
+          <section class="d-section d-section-alt" id="data">
+            <div class="tf-container">
+              <div class="d-section-head">
+                <div>
+                  <div class="d-eyebrow">03 · Live Data Surface</div>
+                  <h2 class="d-section-title">Sortable Operations Table</h2>
+                  <p class="d-section-desc">Type to filter records in real time or click any column header to sort ascending and descending.</p>
+                </div>
+                <span class="d-section-index">INTERACTIVE</span>
+              </div>
+
+              <div class="d-table-wrap">
+                <div class="d-table-toolbar">
+                  <div style="font-family:var(--t-font-display);font-weight:700;font-size:15px;">Active Releases &amp; Telemetry</div>
+                  <input type="search" id="tableSearch" class="d-input" style="max-width:260px;padding:8px 12px;" placeholder="Filter rows..." aria-label="Filter table rows" />
+                </div>
+                <div class="d-table-scroll">
+                  <table class="d-table" id="demoTable">
+                    <thead>
+                      <tr>
+                        <th data-sort="name">Module ↕</th>
+                        <th data-sort="owner">Lead ↕</th>
+                        <th data-sort="status">Status ↕</th>
+                        <th data-sort="latency">Latency ↕</th>
+                        <th data-sort="adoption">Adoption ↕</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Forms & Pricing -->
+          <section class="d-section" id="forms">
+            <div class="tf-container">
+              <div class="d-section-head">
+                <div>
+                  <div class="d-eyebrow">04 · Input &amp; Conversion</div>
+                  <h2 class="d-section-title">Forms &amp; Subscription Tiers</h2>
+                  <p class="d-section-desc">Test native validation, focus rings, input contrast, and plan hierarchy inside the active aesthetic.</p>
+                </div>
+              </div>
+
+              <div class="d-grid-2" style="margin-bottom:36px;">
+                <form class="d-card" id="demoForm">
+                  <h3 style="margin-bottom:6px;">Start a Design Request</h3>
+                  <p style="margin-bottom:18px;">Submit the form to preview live validation and toast feedback.</p>
+                  <div class="d-form-grid">
+                    <div class="d-field">
+                      <label for="fName">Full Name</label>
+                      <input id="fName" class="d-input" type="text" placeholder="Maya Lin" required />
+                    </div>
+                    <div class="d-field">
+                      <label for="fEmail">Work Email</label>
+                      <input id="fEmail" class="d-input" type="email" placeholder="maya@studio.design" required />
+                    </div>
+                    <div class="d-field full">
+                      <label for="fScope">Project Type</label>
+                      <select id="fScope" class="d-select">
+                        <option>Complete Redesign</option>
+                        <option>Design System Tokens</option>
+                        <option>Landing Page &amp; Demo</option>
+                        <option>Dashboard UI Refresh</option>
+                      </select>
+                    </div>
+                    <div class="d-field full">
+                      <label for="fMsg">Brief Notes</label>
+                      <textarea id="fMsg" class="d-textarea" placeholder="Tell us about the experience you want to craft..."></textarea>
+                    </div>
+                  </div>
+                  <div class="d-btn-row" style="margin-top:18px;">
+                    <button type="submit" class="d-btn d-btn-primary">Submit Request</button>
+                    <button type="reset" class="d-btn d-btn-ghost">Reset</button>
+                  </div>
+                </form>
+
+                <div class="d-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:18px;">
+                  <div>
+                    <div class="d-eyebrow">Live FAQ Accordion</div>
+                    <h3 style="margin-bottom:14px;">Frequently Asked Questions</h3>
+                    <div class="d-accordion" id="demoAccordion">
+                      <div class="d-acc-item open">
+                        <button type="button" class="d-acc-btn"><span>Will the AI prompt break my existing app?</span><span class="d-acc-plus">+</span></button>
+                        <div class="d-acc-panel"><div class="d-acc-panel-inner">No. Every ThemeForge prompt explicitly instructs the coding agent to preserve routes, state, API calls, form field names, and business logic while transforming only visual styling.</div></div>
+                      </div>
+                      <div class="d-acc-item">
+                        <button type="button" class="d-acc-btn"><span>How is this theme structurally unique?</span><span class="d-acc-plus">+</span></button>
+                        <div class="d-acc-panel"><div class="d-acc-panel-inner" id="faqUniqueAnswer">It pairs its own palette, Google Font trio, layout architecture, card geometry, button physics, surface texture, and animation profile.</div></div>
+                      </div>
+                      <div class="d-acc-item">
+                        <button type="button" class="d-acc-btn"><span>Can I preview mobile &amp; tablet layouts?</span><span class="d-acc-plus">+</span></button>
+                        <div class="d-acc-panel"><div class="d-acc-panel-inner">Yes! Use the Desktop, Tablet, and Mobile buttons inside the floating ThemeForge dock at the bottom of the screen to resize this live page smoothly.</div></div>
+                      </div>
+                    </div>
+                  </div>
+                  <button type="button" class="d-btn d-btn-outline" id="openDialogBtn">Open Interactive Modal Dialog</button>
+                </div>
+              </div>
+
+              <div class="d-grid-3" id="pricing">
+                <div class="d-card d-price-card">
+                  <span class="d-badge">Starter</span>
+                  <div class="d-price-num">$0<small>/month</small></div>
+                  <p>Explore every theme, preview full demos, and copy AI prompts freely.</p>
+                  <ul class="d-check-list">
+                    <li>All 200 unique themes</li>
+                    <li>Responsive device previews</li>
+                    <li>CSS variable exports</li>
+                  </ul>
+                  <button type="button" class="d-btn d-btn-outline" data-ping="Selected Starter tier">Choose Starter</button>
+                </div>
+                <div class="d-card d-price-card featured">
+                  <span class="d-badge primary">Recommended</span>
+                  <div class="d-price-num">$24<small>/month</small></div>
+                  <p>Ideal for product designers and teams shipping cohesive web apps fast.</p>
+                  <ul class="d-check-list">
+                    <li>Full design token specs</li>
+                    <li>Tailwind v4 `@theme` blocks</li>
+                    <li>Multi-brand comparison</li>
+                    <li>Priority system presets</li>
+                  </ul>
+                  <button type="button" class="d-btn d-btn-primary" data-ping="Selected Pro Studio tier">Choose Pro Studio</button>
+                </div>
+                <div class="d-card d-price-card">
+                  <span class="d-badge">Enterprise</span>
+                  <div class="d-price-num">$96<small>/month</small></div>
+                  <p>Custom token governance, accessibility checks, and tailored brand DNA.</p>
+                  <ul class="d-check-list">
+                    <li>Custom theme authoring</li>
+                    <li>Private team catalogs</li>
+                    <li>Dedicated design reviews</li>
+                  </ul>
+                  <button type="button" class="d-btn d-btn-secondary" data-ping="Selected Enterprise tier">Contact Sales</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Design Tokens: Palette Swatches & Typography Specimen -->
+          <section class="d-section d-section-alt" id="tokens">
+            <div class="tf-container">
+              <div class="d-section-head">
+                <div>
+                  <div class="d-eyebrow">05 · Design DNA</div>
+                  <h2 class="d-section-title">Color Palette &amp; Typography Specimen</h2>
+                  <p class="d-section-desc">Click any color card to copy its hex value instantly.</p>
+                </div>
+                <button type="button" class="d-btn d-btn-primary" id="tokensCopyCssBtn">Copy `:root` CSS</button>
+              </div>
+
+              <div class="d-swatch-grid" id="swatchGrid" style="margin-bottom:32px;"></div>
+
+              <div class="d-card" id="typeSpecimen"></div>
+            </div>
+          </section>
+
+          <!-- Footer -->
+          <footer class="d-footer">
+            <div class="tf-container">
+              <div class="d-footer-grid">
+                <div>
+                  <div class="d-brand" style="margin-bottom:12px;">
+                    <span class="d-brand-mark" id="footerMark">TF</span>
+                    <span id="footerBrand">Theme</span>
+                  </div>
+                  <p id="footerTagline" style="color:var(--t-muted);max-width:300px;font-size:13.5px;margin:0;"></p>
+                </div>
+                <div>
+                  <h4>Explore</h4>
+                  <ul>
+                    <li>Overview</li>
+                    <li>UI Components</li>
+                    <li>Data Tables</li>
+                    <li>Pricing Plans</li>
+                  </ul>
+                </div>
+                <div>
+                  <h4>System</h4>
+                  <ul id="footerSpecs"></ul>
+                </div>
+                <div>
+                  <h4>ThemeForge</h4>
+                  <ul>
+                    <li><a href="index.html" style="color:inherit;text-decoration:none;">← All 200 Themes</a></li>
+                    <li>Pure HTML / CSS / JS</li>
+                    <li>Zero Frameworks</li>
+                    <li>AI-Ready Prompts</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="d-footer-bottom">
+                <span id="footerCopy">© 2026 ThemeForge Showcase</span>
+                <span>Interactive demo rendered from theme config</span>
+              </div>
+            </div>
+          </footer>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Demo Modal -->
+  <div class="d-modal-backdrop" id="demoDialogBackdrop" role="dialog" aria-modal="true" aria-labelledby="demoDialogTitle">
+    <div class="d-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 id="demoDialogTitle" style="margin:0;font-family:var(--t-font-display);font-size:20px;">Themed Modal Dialog</h3>
+        <button type="button" class="d-btn d-btn-sm d-btn-ghost" id="closeDialogBtn">✕</button>
+      </div>
+      <p style="color:var(--t-muted);margin:0 0 20px;">Dialogs inherit exact theme borders, shadows, corner radii, backdrop blur, and typography automatically.</p>
+      <div class="d-btn-row" style="justify-content:flex-end;">
+        <button type="button" class="d-btn d-btn-ghost" id="cancelDialogBtn">Cancel</button>
+        <button type="button" class="d-btn d-btn-primary" id="confirmDialogBtn">Copy Prompt &amp; Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating ThemeForge Studio Control Dock -->
+  <div class="tf-studio-bar" id="studioBar" role="toolbar" aria-label="ThemeForge preview controls">
+    <a class="tf-bar-btn" href="index.html" title="Back to gallery">← Gallery</a>
+    <div class="tf-bar-divider"></div>
+    <button type="button" class="tf-bar-btn icon" id="prevThemeBtn" title="Previous theme (← arrow)">‹</button>
+    <div class="tf-bar-name">
+      <span class="dot" id="barDot"></span>
+      <span id="barThemeName">Theme</span>
+    </div>
+    <button type="button" class="tf-bar-btn icon" id="nextThemeBtn" title="Next theme (→ arrow)">›</button>
+    <div class="tf-bar-divider"></div>
+    <button type="button" class="tf-bar-btn active" data-vp="desktop" title="Desktop preview">Desktop</button>
+    <button type="button" class="tf-bar-btn" data-vp="tablet" title="Tablet 768px preview">Tablet</button>
+    <button type="button" class="tf-bar-btn" data-vp="mobile" title="Mobile 390px preview">Mobile</button>
+    <div class="tf-bar-divider"></div>
+    <button type="button" class="tf-bar-btn icon" id="barFavBtn" title="Save to favorites">♡</button>
+    <button type="button" class="tf-bar-btn" id="barInspectBtn" title="View full prompt">Prompt</button>
+    <button type="button" class="tf-bar-btn primary" id="barCopyBtn" title="Copy AI redesign prompt">Copy Prompt</button>
+  </div>
+
+  <!-- Prompt Drawer -->
+  <div class="tf-drawer-backdrop" id="promptDrawerBackdrop" role="dialog" aria-modal="true" aria-label="AI Prompt Inspector">
+    <div class="tf-drawer">
+      <div class="tf-drawer-head">
+        <div>
+          <h3 style="margin:0;font-size:16px;" id="drawerTitle">AI Redesign Prompt</h3>
+          <small style="color:#94a3b8;">Paste directly into your AI coding agent</small>
+        </div>
+        <button type="button" class="tf-bar-btn icon" id="closeDrawerBtn">✕</button>
+      </div>
+      <div class="tf-drawer-body">
+        <pre id="drawerPre"></pre>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;padding:14px 20px;border-top:1px solid rgba(255,255,255,0.1);">
+        <button type="button" class="tf-bar-btn" id="drawerCopyCss">Copy CSS</button>
+        <button type="button" class="tf-bar-btn primary" id="drawerCopyPrompt">Copy Full Prompt</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="tf-toast-wrap" id="demoToastWrap" aria-live="polite"></div>
+
+  <script src="js/fonts.js"></script>
+  <script src="js/themes-core.js"></script>
+  <script src="js/themes-a.js"></script>
+  <script src="js/themes-b.js"></script>
+  <script src="js/themes-c.js"></script>
+  <script src="js/themes-d.js"></script>
+  <script src="js/prompt-builder.js"></script>
+  <script src="js/demo.js"></script>
+</body>
+</html>

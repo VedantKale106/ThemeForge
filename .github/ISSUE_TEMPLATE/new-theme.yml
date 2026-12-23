@@ -1,0 +1,68 @@
+name: New Theme Submission
+description: Suggest or submit a new unique UI theme for ThemeForge
+title: "[Theme]: "
+labels: ["new-theme", "enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting a new theme for **ThemeForge**!
+        Share your idea below — or open a PR following `CONTRIBUTING.md`.
+  - type: input
+    id: theme_name
+    attributes:
+      label: Theme Name
+      placeholder: e.g. Kyoto Dawn
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Minimalist & Swiss
+        - Dark & Obsidian
+        - Glass & Aurora
+        - Cyberpunk & Sci-Fi
+        - Neo-Brutalist
+        - Luxury & Editorial
+        - Retro & Vintage
+        - Botanical & Organic
+        - Terminal & Dev
+        - Soft & Neumorphic
+        - Playful & Pop
+        - Corporate & SaaS
+        - Cosmic & Ethereal
+        - Warm & Culinary
+        - Artistic & Print
+        - World & Atmospheric
+    validations:
+      required: true
+  - type: dropdown
+    id: polarity
+    attributes:
+      label: Color Mode
+      options:
+        - dark
+        - light
+    validations:
+      required: true
+  - type: textarea
+    id: vibe
+    attributes:
+      label: Visual Identity & Mood
+      description: Describe the aesthetic, inspiration, layout feel, card/button style, and textures.
+      placeholder: e.g. Frosted morning mist with serif editorial headings and pill buttons...
+    validations:
+      required: true
+  - type: textarea
+    id: palette
+    attributes:
+      label: Color Palette (Hex)
+      description: Suggested hex codes (bg, surface, ink, primary, secondary, accent).
+      placeholder: "#0b0d13, #141824, #f4f6fb, #7c5cff, #22d3ee, #f472b6"
+  - type: input
+    id: fonts
+    attributes:
+      label: Font Pairing (Google Fonts)
+      placeholder: "Display: Playfair Display, Body: Inter, Mono: JetBrains Mono"
